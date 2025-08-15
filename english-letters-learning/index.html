@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>English Letters Learning</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f2f6fc;
+      margin: 0;
+      padding-top: 60px;
+      text-align: center;
+      transition: background-image 0.5s;
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center center;
+      min-height: 100vh;
+      color: #111 !important;
+    }
+    .screen { display: none; }
+    .screen.active { display: block; }
+    .menu-buttons {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+      margin: 0 auto;
+      margin-top: 20px;
+    }
+    .menu-buttons button {
+      font-size: 28px;
+      padding: 28px;
+      border: none;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.90);
+      color: #111;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.10);
+      transition: 0.2s;
+      cursor: pointer;
+      width: 350px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+    .menu-buttons button:hover {
+      background: #e3f2fd;
+      color: #0d47a1;
+      transform: scale(1.04);
+    }
+    select, input[type="file"] {
+      font-size: 22px;
+      padding: 12px;
+      border-radius: 9px;
+      margin: 8px 0;
+      border: 1px solid #bbb;
+      color: #111;
+      width: 280px;
+      background: #fff;
+    }
+    button {
+      font-size: 20px;
+      padding: 14px 28px;
+      border-radius: 13px;
+      cursor: pointer;
+      background: #1976d2;
+      color: #fff;
+      border: none;
+      margin-top: 10px;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+    button:hover {
+      background: #0d47a1;
+    }
+    .success {
+      color: green;
+      font-weight: bold;
+    }
+    .error {
+      color: #d32f2f;
+      font-weight: bold;
+    }
+    .word-box {
+      font-size: 54px;
+      margin: 20px auto 10px;
+      color: #111;
+    }
+    .highlight {
+      color: orange;
+      font-weight: bold;
+      font-size: 1.1em;
+    }
+    /* Home & Mute & Background buttons */
+    .top-left-controls {
+      position: fixed;
+      top: 22px;
+      left: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      z-index: 10000;
+      align-items: flex-start;
+    }
+    .top-left-controls .home-btn,
+    .top-left-controls .mute-btn,
+    .top-left-controls .bg-upload-btn {
+      font-size: 18px;
+      padding: 9px 18px;
+      border-radius: 11px;
+      cursor: pointer;
+      background: #2eb872;
+      color: #fff !important;
+      border: none;
+      font-weight: bold;
+      box-shadow: 0 2px 6px rgba(30,90,130,0.12);
+      letter-spacing: 2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 120px;
+      height: 44px;
+      justify-content: center;
+    }
+    .top-left-controls .home-btn:hover,
+    .top-left-controls .mute-btn:hover,
+    .top-left-controls .bg-upload-btn:hover {
+      background: #148a41;
+    }
+    #bgInput {
+      display: none;
+    }
+    /* أيقونات الزاوية اليمنى العلوية عمودية */
+    .top-right-icons {
+      position: fixed;
+      top: 22px;
+      right: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      z-index: 10001;
+    }
+    .top-right-icon-btn {
+      background: rgba(255,255,255,0.93);
+      border-radius: 50%;
+      border: none;
+      width: 56px;
+      height: 56px;
+      font-size: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(30,90,130,0.11);
+      transition: 0.18s;
+    }
+    .top-right-icon-btn:hover {
+      background: #e3f2fd;
+      color: #1976d2;
+      transform: scale(1.11);
+    }
+    /* نشاط تعلم الحرف */
+    .letter-flex-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 64px;
+      margin-bottom: 38px;
+      gap: 68px;
+      width: 100%;
+    }
+    .letter-big {
+      font-size: 200px;
+      color: #111;
+      background: rgba(255,255,255,0.95);
+      border-radius: 38px;
+      width: 320px;
+      height: 320px;
+      line-height: 320px;
+      box-shadow: 0 8px 24px rgba(30,90,130,0.13);
+      font-weight: bold;
+      display: inline-block;
+      text-align: center;
+      vertical-align: middle;
+      border: 3px solid #1976d2;
+    }
+    .img-preview-big {
+      max-width: 320px;
+      max-height: 320px;
+      border-radius: 24px;
+      box-shadow: 0 2px 18px rgba(30,90,130,0.13);
+      background: #fff;
+      object-fit: contain;
+      border: 3px solid #1976d2;
+    }
+    .audio-preview {
+      margin-top: 18px;
+    }
+    .add-media-section {
+      margin: 30px auto;
+      display: flex;
+      gap: 60px;
+      justify-content: center;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+    .add-media-box {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+      padding: 20px;
+      min-width: 300px;
+      text-align: center;
+      color: #111;
+    }
+    .add-media-box label {
+      font-weight: bold;
+      font-size: 18px;
+      margin-bottom: 8px;
+      display: block;
+      color: #1976d2;
+    }
+    .add-media-box input[type="file"], .add-media-box select, .library-input {
+      font-size: 16px;
+      margin: 10px 0;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid #bbb;
+      width: 80%;
+      color: #111;
+      background: #fff;
+    }
+    .add-media-box button {
+      margin-top: 14px;
+      background: #1976d2;
+      color: #fff;
+    }
+    .add-media-msg {
+      margin: 8px 0;
+      font-size: 16px;
+      font-weight: bold;
+    }
+    /* معرض الصور */
+    .media-gallery {
+      margin: 24px auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      justify-content: center;
+    }
+    .media-item {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+      padding: 18px;
+      width: 220px;
+      text-align: center;
+      position: relative;
+      transition: 0.2s;
+      color: #111;
+    }
+    .media-item:hover {
+      box-shadow: 0 4px 14px rgba(0,0,0,0.14);
+    }
+    .media-item .letter {
+      font-size: 32px;
+      color: #1976d2;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+    .delete-btn-img,
+    .set-bg-btn {
+      position: absolute;
+      top: 10px;
+      background: #d32f2f;
+      color: #fff;
+      font-size: 15px;
+      border: none;
+      border-radius: 50%;
+      width: 26px;
+      height: 26px;
+      cursor: pointer;
+      z-index: 2;
+      margin-left: 5px;
+    }
+    .set-bg-btn {
+      background: #1b7db7;
+      right: 42px;
+    }
+    .set-bg-btn:hover {
+      background: #005c8c;
+    }
+    .delete-btn-img:hover {
+      background: #b71c1c;
+    }
+    /* معرض الصوت */
+    .audio-gallery {
+      margin: 24px auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      justify-content: center;
+    }
+    .audio-item {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+      padding: 18px;
+      min-width: 200px;
+      text-align: center;
+      position: relative;
+      transition: 0.2s;
+      margin-bottom: 8px;
+      color: #111;
+    }
+    .audio-item .letter {
+      font-size: 28px;
+      color: #1976d2;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+    .audio-item .type {
+      color: #555;
+      font-size: 15px;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .audio-item .delete-btn-audio {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #d32f2f;
+      color: #fff;
+      font-size: 15px;
+      border: none;
+      border-radius: 50%;
+      width: 26px;
+      height: 26px;
+      cursor: pointer;
+      z-index: 2;
+      margin-left: 5px;
+    }
+    .audio-item .delete-btn-audio:hover {
+      background: #b71c1c;
+    }
+    #popup, #activity3Popup {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255,255,255,0.8);
+      z-index: 9999;
+      font-size: 54px;
+      font-weight: bold;
+      flex-direction: column;
+      text-align: center;
+      pointer-events: none;
+    }
+    #popup span, #activity3Popup span {
+      font-size: 26px;
+      margin-top: 16px;
+      font-weight: normal;
+      color: #222;
+      background: #fff;
+      padding: 8px 24px;
+      border-radius: 14px;
+      box-shadow: 0 2px 10px rgba(30,90,130,0.08);
+      font-size: 22px;
+    }
+    /* نشاط 3 الألوان */
+    .activity3-main {
+      max-width: 100vw;
+      margin: 0 auto 30px;
+      border-radius: 30px;
+      padding: 40px 0 35px 0;
+      background: transparent;
+      box-shadow: none;
+    }
+    .activity3-letter-select-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 38px;
+    }
+    .activity3-select-letter {
+      font-size: 26px;
+      padding: 16px 45px;
+      border-radius: 18px;
+      border: 2px solid #1976d2;
+      color: #1976d2;
+      background: #fff;
+      font-weight: bold;
+      margin-bottom: 0;
+      margin-right: 12px;
+      letter-spacing: 2px;
+    }
+    .activity3-letter {
+      font-size: 120px;
+      font-weight: bold;
+      color: #1976d2;
+      background: transparent;
+      border-radius: 36px;
+      display: inline-block;
+      padding: 13px 56px;
+      margin: 0 auto 20px auto;
+      box-shadow: none;
+      border: none;
+      letter-spacing: 9px;
+    }
+    .activity3-white-box {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 2px 14px rgba(30,90,130,0.11);
+      margin: 0 auto 50px auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 28px 0;
+      width: 700px;
+      max-width: 90vw;
+    }
+    .activity3-words-row {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      margin: 0;
+      flex-wrap: nowrap;
+    }
+    .activity3-word-box {
+      min-width: 120px;
+      min-height: 85px;
+      font-size: 44px;
+      font-weight: bold;
+      background: #ffd54f;
+      color: #111;
+      border-radius: 24px;
+      box-shadow: 0 2px 18px rgba(30,90,130,0.11);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.18s;
+      border: 5px solid transparent;
+      cursor: pointer;
+      position: relative;
+      outline: none;
+      margin: 0;
+    }
+    .activity3-word-box.selected {
+      border: 5px solid #1976d2;
+      box-shadow: 0 6px 24px rgba(30,90,130,0.18);
+    }
+    .activity3-msg {
+      color: #d32f2f;
+      font-size: 32px;
+      margin-top: 38px;
+      margin-bottom: 38px;
+    }
+    /* مكتبة الكلمات */
+    .library-main-section {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 2px 14px rgba(30,90,130,0.13);
+      padding: 30px 24px 22px 24px;
+      min-width: 350px;
+      max-width: 520px;
+      text-align: center;
+      color: #111;
+      margin: 0 auto;
+      margin-top: 40px;
+    }
+    .library-input {
+      width: 80%;
+      margin-bottom: 14px;
+      font-size: 22px;
+      padding: 14px;
+      background: #fff;
+      border-radius: 10px;
+    }
+    .library-list {
+      margin-top: 12px;
+      min-height: 35px;
+      font-size: 22px;
+      color: #1976d2;
+      text-align: left;
+      width: 100%;
+    }
+    .library-word-item {
+      display: inline-block;
+      background: #e3f2fd;
+      color: #111;
+      border-radius: 15px;
+      padding: 9px 22px;
+      margin: 3px 7px 3px 0;
+      font-size: 22px;
+      font-weight: bold;
+      position: relative;
+    }
+    .delete-library-word {
+      position: absolute;
+      right: 3px;
+      top: 3px;
+      background: transparent;
+      color: #d32f2f;
+      border: none;
+      font-size: 15px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    @media (max-width: 900px){
+      .activity3-letter {font-size:70px;}
+      .activity3-white-box{width:97vw;}
+      .activity3-word-box {min-width:70px;font-size:22px;}
+      .library-main-section{min-width:180px;max-width:220px;padding:8px 6px;}
+      .library-input{font-size:16px;}
+      .library-list{font-size:16px;}
+    }
+    @media (max-width: 600px){
+      .activity3-word-box {min-width:55px;font-size:14px;}
+      .activity3-letter{font-size:34px;}
+      .activity3-white-box{padding:12px 0;}
+      .library-main-section{padding:8px;}
+      .library-input{font-size:13px;}
+      .library-list{font-size:11px;}
+    }
+  </style>
+</head>
+<body>
+  <div id="popup">
+    <div id="popupMark"></div>
+    <span id="popupText"></span>
+  </div>
+  <div id="activity3Popup">
+    <div id="activity3PopupMark"></div>
+    <span id="activity3PopupText"></span>
+  </div>
+  <!-- أيقونات الزاوية اليمنى -->
+  <div class="top-right-icons">
+    <button class="top-right-icon-btn" title="Images Gallery" onclick="showScreen('galleryScreen')">&#128247;</button>
+    <button class="top-right-icon-btn" title="Audio Gallery" onclick="showScreen('audioGalleryScreen')">&#127911;</button>
+    <button class="top-right-icon-btn" title="Library" onclick="showScreen('libraryScreen')">&#128218;</button>
+  </div>
+  <!-- يسار الشاشة -->
+  <div class="top-left-controls">
+    <button class="home-btn" onclick="showScreen('homeScreen')">
+      <span style="font-size:28px;vertical-align:middle;">&#127968;</span>
+      Home
+    </button>
+    <button class="mute-btn" onclick="toggleMute()" id="muteButton">🔊 Mute</button>
+    <label class="bg-upload-btn" for="bgInput">
+      🌄 Background
+    </label>
+    <input type="file" id="bgInput" accept="image/*">
+  </div>
+  <div id="homeScreen" class="screen active">
+    <h1 style="color:#111;">Welcome to English Letters Learning</h1>
+    <div class="menu-buttons">
+      <button onclick="showScreen('readLetter')">🔤 Learn a Letter</button>
+      <button onclick="showScreen('guessLetter')">🧠 Guess the First Letter</button>
+      <button onclick="showScreen('activity3Screen')">🟨 Choose the Word by Letter</button>
+    </div>
+  </div>
+  <div id="readLetter" class="screen">
+    <h2 style="color:#111;">Choose a Letter</h2>
+    <select id="letterSelect" onchange="playLetter(this.value)">
+      <option value="">-- Select a letter --</option>
+    </select>
+    <div class="letter-flex-row" id="letterFlexRow"></div>
+    <audio id="audioPreview" class="audio-preview"></audio>
+  </div>
+  <div id="guessLetter" class="screen">
+    <h2 style="color:#111;">Guess the First Letter of the Word</h2>
+    <input type="text" id="wordInput" placeholder="Type a word" style="font-size: 28px; padding: 13px; width: 320px; border-radius: 12px; color:#111;" />
+    <div id="wordDisplay" class="word-box"></div>
+    <div style="margin-top: 14px;">
+      <select id="guessSelect" style="font-size:28px;">
+        <option value="">-- Choose first letter --</option>
+      </select>
+    </div>
+  </div>
+  <div id="galleryScreen" class="screen">
+    <h2 style="color:#111;">Images Gallery</h2>
+    <div class="add-media-section">
+      <div class="add-media-box">
+        <label>Add Image</label>
+        <select id="addImgLetterSelect">
+          <option value="">-- Select a letter --</option>
+        </select>
+        <input type="file" id="imgInput" accept="image/*">
+        <button onclick="addImage()">Add Image</button>
+        <div id="addImgMsg" class="add-media-msg"></div>
+      </div>
+    </div>
+    <div id="mediaGallery" class="media-gallery"></div>
+  </div>
+  <div id="audioGalleryScreen" class="screen">
+    <h2 style="color:#111;">Audio Gallery (All Sounds)</h2>
+    <div class="add-media-section">
+      <div class="add-media-box">
+        <label>Add Sound for Letter</label>
+        <select id="addAudioLetterSelect">
+          <option value="">-- Select a letter --</option>
+        </select>
+        <input type="file" id="audioInput" accept="audio/*">
+        <button onclick="addAudio()">Add Sound</button>
+        <div id="addAudioMsg" class="add-media-msg"></div>
+      </div>
+      <div class="add-media-box">
+        <label>Add Sound Effect</label>
+        <select id="addEffectTypeSelect">
+          <option value="">-- Select effect --</option>
+          <option value="click">Click</option>
+          <option value="correct">Correct</option>
+          <option value="wrong">Wrong</option>
+        </select>
+        <input type="file" id="effectAudioInput" accept="audio/*">
+        <button onclick="addEffectAudio()">Add Effect Sound</button>
+        <div id="addEffectAudioMsg" class="add-media-msg"></div>
+      </div>
+    </div>
+    <div id="audioGallery" class="audio-gallery"></div>
+  </div>
+  <!-- نشاط 3: اختيار الكلمة حسب الحرف -->
+  <div id="activity3Screen" class="screen">
+    <div class="activity3-main">
+      <div class="activity3-letter-select-row">
+        <select id="activity3LetterSelect" class="activity3-select-letter">
+          <option value="">-- Select a letter --</option>
+        </select>
+      </div>
+      <div id="activity3Content"></div>
+    </div>
+  </div>
+  <!-- مكتبة الكلمات صفحة منفصلة -->
+  <div id="libraryScreen" class="screen">
+    <h2 style="color:#111;">Libraly</h2>
+    <div class="library-main-section">
+      <input type="text" id="libraryInput" class="library-input" placeholder="Type a word and press Enter">
+      <div id="libraryList" class="library-list"></div>
+    </div>
+  </div>
+<script>
+  // الأساسيات
+  const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+  let isMuted = false;
+  let mediaData = {};
+  let audioData = {};
+  let effectAudioData = { click: [], correct: [], wrong: [] };
+  // مكتبة الكلمات للنشاط 3
+  let activity3Library = ["Apple","Banana","Cat","Dog","Egg","Fish","Giraffe","House","Ice","Juice","Kite","Lion","Monkey","Nose","Orange","Pen","Queen","Rabbit","Sun","Tiger","Umbrella","Violin","Wolf","Xylophone","Yogurt","Zoo"];
+  const activity3Colors = ["#ffd54f","#81c784","#7986cb","#f06292","#4dd0e1"];
+  let activity3ChosenLetter = "";
+  let activity3Words = [];
+  let activity3CorrectIdx = null;
+
+  function populateLetters() {
+    const selects = [
+      document.getElementById("letterSelect"),
+      document.getElementById("guessSelect"),
+      document.getElementById("addImgLetterSelect"),
+      document.getElementById("addAudioLetterSelect"),
+      document.getElementById("activity3LetterSelect")
+    ];
+    selects.forEach(s => {
+      s.innerHTML = '<option value="">-- Select a letter --</option>';
+      letters.forEach(l => {
+        const opt = document.createElement("option");
+        opt.value = l;
+        opt.textContent = l;
+        s.appendChild(opt.cloneNode(true));
+      });
+    });
+  }
+  populateLetters();
+
+  function showScreen(screenId) {
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    document.getElementById(screenId).classList.add("active");
+    if(screenId === "readLetter") {
+      document.getElementById("letterFlexRow").innerHTML = "";
+      document.getElementById("audioPreview").src = "";
+    }
+    if(screenId === "guessLetter") {
+      resetGuess();
+    }
+    if(screenId === "galleryScreen") {
+      renderGallery();
+    }
+    if(screenId === "audioGalleryScreen") {
+      renderAudioGallery();
+    }
+    if(screenId === "activity3Screen") {
+      document.getElementById("activity3LetterSelect").value = "";
+      document.getElementById("activity3Content").innerHTML = "";
+    }
+    if(screenId === "libraryScreen") {
+      renderLibrary();
+    }
+  }
+
+  function toggleMute() {
+    isMuted = !isMuted;
+    document.getElementById("muteButton").textContent = isMuted ? "🔇 Unmute" : "🔊 Mute";
+    document.getElementById("audioPreview").muted = isMuted;
+  }
+  document.getElementById("bgInput").addEventListener("change", function() {
+    const file = this.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      document.body.style.backgroundImage = `url('${e.target.result}')`;
+    };
+    reader.readAsDataURL(file);
+    this.value = "";
+  });
+
+  function playLetter(letter) {
+    const flexRow = document.getElementById("letterFlexRow");
+    if(letter === "") {
+      flexRow.innerHTML = "";
+      document.getElementById("audioPreview").src = "";
+      return;
+    }
+    let imgs = mediaData[letter]?.img || [];
+    let rightImg = imgs[0] ? `<img src="${imgs[0]}" class="img-preview-big" alt="Right image" />` : '';
+    let leftImg = imgs[1] ? `<img src="${imgs[1]}" class="img-preview-big" alt="Left image" />` : '';
+    let letterHtml = `<div class="letter-big">${letter}</div>`;
+    flexRow.innerHTML = `${rightImg}${letterHtml}${leftImg}`;
+    const audioEl = document.getElementById("audioPreview");
+    let audios = audioData[letter] || [];
+    if(audios.length > 0) {
+      audioEl.src = audios[0];
+      if(!isMuted) audioEl.play();
+    } else {
+      audioEl.src = "";
+    }
+  }
+
+  function addImage() {
+    const letter = document.getElementById("addImgLetterSelect").value;
+    const imgFile = document.getElementById("imgInput").files[0];
+    if(!letter) {
+      showAddImgMsg("Please select a letter.", true);
+      return;
+    }
+    if(!imgFile) {
+      showAddImgMsg("Please select an image.", true);
+      return;
+    }
+    if(!mediaData[letter]) mediaData[letter] = {img: []};
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      mediaData[letter].img.push(e.target.result);
+      showAddImgMsg("Image added!", false);
+      renderGallery();
+      document.getElementById("imgInput").value = "";
+    };
+    reader.readAsDataURL(imgFile);
+  }
+  function showAddImgMsg(msg, error=false) {
+    const el = document.getElementById("addImgMsg");
+    el.textContent = msg;
+    el.className = error ? "error add-media-msg" : "success add-media-msg";
+    setTimeout(()=>{ el.textContent = ""; el.className = "add-media-msg"; }, 2000);
+  }
+
+  function addAudio() {
+    const letter = document.getElementById("addAudioLetterSelect").value;
+    const audioFile = document.getElementById("audioInput").files[0];
+    if(!letter) {
+      showAddAudioMsg("Please select a letter.", true);
+      return;
+    }
+    if(!audioFile) {
+      showAddAudioMsg("Please select a sound.", true);
+      return;
+    }
+    if(!audioData[letter]) audioData[letter] = [];
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      audioData[letter].push(e.target.result);
+      showAddAudioMsg("Sound added!", false);
+      renderAudioGallery();
+      document.getElementById("audioInput").value = "";
+    };
+    reader.readAsDataURL(audioFile);
+  }
+  function showAddAudioMsg(msg, error=false) {
+    const el = document.getElementById("addAudioMsg");
+    el.textContent = msg;
+    el.className = error ? "error add-media-msg" : "success add-media-msg";
+    setTimeout(()=>{ el.textContent = ""; el.className = "add-media-msg"; }, 2000);
+  }
+
+  function addEffectAudio() {
+    const type = document.getElementById("addEffectTypeSelect").value;
+    const audioFile = document.getElementById("effectAudioInput").files[0];
+    if(!type) {
+      showAddEffectAudioMsg("Please select effect type.", true);
+      return;
+    }
+    if(!audioFile) {
+      showAddEffectAudioMsg("Please select a sound.", true);
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      effectAudioData[type].push(e.target.result);
+      showAddEffectAudioMsg("Effect sound added!", false);
+      renderAudioGallery();
+      document.getElementById("effectAudioInput").value = "";
+    };
+    reader.readAsDataURL(audioFile);
+  }
+  function showAddEffectAudioMsg(msg, error=false) {
+    const el = document.getElementById("addEffectAudioMsg");
+    el.textContent = msg;
+    el.className = error ? "error add-media-msg" : "success add-media-msg";
+    setTimeout(()=>{ el.textContent = ""; el.className = "add-media-msg"; }, 2000);
+  }
+
+  function renderGallery() {
+    const gallery = document.getElementById("mediaGallery");
+    gallery.innerHTML = "";
+    const entries = Object.entries(mediaData);
+    if(entries.length === 0) {
+      gallery.innerHTML = "<span style='color:#888'>No images have been added yet.</span>";
+      return;
+    }
+    entries.forEach(([letter, media]) => {
+      let imgHtml = "";
+      if(media.img && media.img.length) {
+        imgHtml = media.img.map((img, idx) =>
+          `<div style="display:inline-block;position:relative;">
+            <img src="${img}" class="img-preview-big" alt="Image ${idx+1} for ${letter}" style="margin:2px;">
+            <button class="set-bg-btn" title="Set as background" onclick="setBackground('${img}')">&#127749;</button>
+            <button class="delete-btn-img" title="Delete Image" onclick="deleteImg('${letter}',${idx})">&#128465;</button>
+          </div>`
+        ).join("");
+      }
+      let html = `<div class="media-item">
+        <div class="letter">${letter}</div>
+        ${imgHtml}
+      </div>`;
+      gallery.innerHTML += html;
+    });
+  }
+  function setBackground(imgSrc) {
+    document.body.style.backgroundImage = `url('${imgSrc}')`;
+  }
+  function deleteImg(letter, idx) {
+    if(mediaData[letter]?.img?.[idx] !== undefined) {
+      mediaData[letter].img.splice(idx,1);
+      renderGallery();
+    }
+  }
+  function renderAudioGallery() {
+    const gallery = document.getElementById("audioGallery");
+    gallery.innerHTML = "";
+    let allAudioItems = [];
+    Object.entries(audioData).forEach(([letter, audios]) => {
+      audios.forEach((aud, idx) => {
+        allAudioItems.push({
+          type: "letter",
+          label: letter,
+          src: aud,
+          idx: idx
+        });
+      });
+    });
+    Object.entries(effectAudioData).forEach(([type, audios]) => {
+      audios.forEach((aud, idx) => {
+        allAudioItems.push({
+          type: "effect",
+          label: type,
+          src: aud,
+          idx: idx
+        });
+      });
+    });
+    if(allAudioItems.length === 0) {
+      gallery.innerHTML = "<span style='color:#888'>No sounds have been added yet.</span>";
+      return;
+    }
+    allAudioItems.forEach(item => {
+      let html = `<div class="audio-item">
+        <div class="letter">${item.type === "letter" ? item.label : ""}</div>
+        <span class="type">${item.type === "letter" ? "Letter sound" : `Effect: ${item.label}`}</span>
+        <audio controls src="${item.src}" style="width:150px;"></audio>
+        <button class="delete-btn-audio" title="Delete Sound" onclick="deleteAudio('${item.type}','${item.label}',${item.idx})">&#128465;</button>
+      </div>`;
+      gallery.innerHTML += html;
+    });
+  }
+  function deleteAudio(type, label, idx) {
+    if(type === "letter" && audioData[label]?.[idx] !== undefined) {
+      audioData[label].splice(idx,1);
+      renderAudioGallery();
+    }
+    if(type === "effect" && effectAudioData[label]?.[idx] !== undefined) {
+      effectAudioData[label].splice(idx,1);
+      renderAudioGallery();
+    }
+  }
+  function resetGuess() {
+    document.getElementById("wordInput").value = "";
+    document.getElementById("wordDisplay").textContent = "";
+    document.getElementById("guessSelect").value = "";
+  }
+  function showPopup(mark, color, text) {
+    const popup = document.getElementById("popup");
+    document.getElementById("popupMark").textContent = mark;
+    document.getElementById("popupMark").style.color = color;
+    document.getElementById("popupText").textContent = text;
+    popup.style.display = "flex";
+    setTimeout(() => { popup.style.display = "none"; }, 2000);
+    if(!isMuted) {
+      if (mark === "✔") playEffectAudio('correct');
+      else if (mark === "❌") playEffectAudio('wrong');
+    }
+  }
+  document.getElementById("wordInput").addEventListener("input", function(){
+    updateWordDisplay();
+    autoCheckGuess();
+  });
+  document.getElementById("guessSelect").addEventListener("change", autoCheckGuess);
+  function updateWordDisplay() {
+    const word = document.getElementById("wordInput").value.trim().toUpperCase();
+    if(!word) {
+      document.getElementById("wordDisplay").innerHTML = "";
+      return;
+    }
+    const firstLetter = word[0] || "";
+    document.getElementById("wordDisplay").innerHTML = `<span class="highlight">${firstLetter}</span>${word.slice(1)}`;
+  }
+  function autoCheckGuess() {
+    const word = document.getElementById("wordInput").value.trim().toUpperCase();
+    const guess = document.getElementById("guessSelect").value;
+    if(!word || !guess) return;
+    if(word[0] === guess) {
+      showPopup("✔", "green", "Correct! Well done!");
+    } else {
+      showPopup("❌", "#d32f2f", "Try again!");
+    }
+  }
+  function playEffectAudio(type) {
+    let audios = effectAudioData[type] || [];
+    let src = audios.length > 0 ? audios[0] : null;
+    if(src) {
+      let audio = new Audio(src);
+      audio.play();
+    } else {
+      if(type === "click") playDefaultClick();
+      if(type === "correct") playDefaultCorrect();
+      if(type === "wrong") playDefaultWrong();
+    }
+  }
+  function playDefaultClick() {
+    let audio = new Audio("https://cdn.pixabay.com/audio/2022/10/16/audio_1267c7d4df.mp3");
+    audio.play();
+  }
+  function playDefaultCorrect() {
+    let audio = new Audio("https://cdn.pixabay.com/audio/2022/10/16/audio_12ba6d6b17.mp3");
+    audio.play();
+  }
+  function playDefaultWrong() {
+    let audio = new Audio("https://cdn.pixabay.com/audio/2022/10/16/audio_1267c7d4df.mp3");
+    audio.play();
+  }
+  document.addEventListener("DOMContentLoaded", function(){
+    document.querySelectorAll("button, select").forEach(el => {
+      el.addEventListener("click", ()=>{
+        if(!isMuted) playEffectAudio('click');
+      });
+    });
+  });
+
+  // مكتبة الكلمات
+  function renderLibrary(){
+    const listDiv = document.getElementById("libraryList");
+    listDiv.innerHTML = "";
+    activity3Library.forEach((w, idx)=>{
+      let wordDiv = document.createElement('div');
+      wordDiv.className = "library-word-item";
+      wordDiv.textContent = w;
+      let delBtn = document.createElement('button');
+      delBtn.className = "delete-library-word";
+      delBtn.textContent = "×";
+      delBtn.title = "Delete";
+      delBtn.onclick = () => {
+        activity3Library.splice(idx,1);
+        renderLibrary();
+      };
+      wordDiv.appendChild(delBtn);
+      listDiv.appendChild(wordDiv);
+    });
+  }
+  document.getElementById("libraryInput").addEventListener("keydown",function(e){
+    if(e.key === "Enter"){
+      let val = this.value.trim();
+      if(val && !activity3Library.includes(val)){
+        activity3Library.push(val);
+        renderLibrary();
+        this.value = "";
+      }
+    }
+  });
+
+  // نشاط الثالث
+  document.getElementById("activity3LetterSelect").addEventListener("change",function(){
+    activity3ChosenLetter = this.value;
+    buildActivity3Words();
+  });
+  function buildActivity3Words(){
+    const contentDiv = document.getElementById("activity3Content");
+    if(!activity3ChosenLetter) {
+      contentDiv.innerHTML = "";
+      return;
+    }
+    // اختر كلمة واحدة تبدأ بالحرف
+    let starts = activity3Library.filter(w => w[0] && w[0].toUpperCase() === activity3ChosenLetter);
+    if(starts.length === 0){
+      contentDiv.innerHTML = `<div class="activity3-msg">No word in the library starts with this letter!</div>`;
+      return;
+    }
+    let correctWord = starts[Math.floor(Math.random()*starts.length)];
+    // 4 كلمات لا تبدأ بالحرف
+    let others = activity3Library.filter(w => w !== correctWord && w[0].toUpperCase() !== activity3ChosenLetter);
+    let otherWords = [];
+    while(otherWords.length < 4 && others.length > 0){
+      let idx = Math.floor(Math.random()*others.length);
+      otherWords.push(others[idx]);
+      others.splice(idx,1);
+    }
+    let resultWords = [correctWord, ...otherWords];
+    // خلط الكلمات
+    for(let i = resultWords.length - 1; i > 0; i--){
+      let j = Math.floor(Math.random() * (i + 1));
+      [resultWords[i], resultWords[j]] = [resultWords[j], resultWords[i]];
+    }
+    activity3Words = resultWords;
+    activity3CorrectIdx = resultWords.indexOf(correctWord);
+    renderActivity3Words();
+  }
+  function renderActivity3Words(){
+    const contentDiv = document.getElementById("activity3Content");
+    contentDiv.innerHTML = `
+      <div class="activity3-letter">${activity3ChosenLetter}</div>
+      <div class="activity3-white-box">
+        <div class="activity3-words-row" id="activity3WordsRow"></div>
+      </div>`;
+    let row = document.getElementById("activity3WordsRow");
+    row.innerHTML = "";
+    activity3Words.forEach((w, idx) => {
+      let color = activity3Colors[idx % activity3Colors.length];
+      let div = document.createElement("div");
+      div.className = "activity3-word-box";
+      div.style.background = color;
+      div.textContent = w;
+      div.onclick = ()=>activity3SelectAnswer(idx, div);
+      row.appendChild(div);
+    });
+  }
+  function activity3SelectAnswer(idx, div){
+    let boxes = document.querySelectorAll(".activity3-word-box");
+    boxes.forEach(b=>b.classList.remove("selected"));
+    div.classList.add("selected");
+    // تحقق تلقائي
+    if(idx === activity3CorrectIdx){
+      showActivity3Popup("✔", "green", getSuccessMsg3());
+    } else {
+      showActivity3Popup("❌", "#d32f2f", getErrorMsg3());
+    }
+  }
+  function showActivity3Popup(mark, color, text) {
+    const popup = document.getElementById("activity3Popup");
+    document.getElementById("activity3PopupMark").textContent = mark;
+    document.getElementById("activity3PopupMark").style.color = color;
+    document.getElementById("activity3PopupText").textContent = text;
+    popup.style.display = "flex";
+    setTimeout(() => { popup.style.display = "none"; }, 2000);
+    playFeedbackSound3(mark === "✔");
+  }
+  function getSuccessMsg3(){
+    const msgs = [
+      "Excellent! Well done!",
+      "Great job!",
+      "Correct! Keep going!",
+      "Awesome, you got it!",
+      "Perfect answer!"
+    ];
+    return msgs[Math.floor(Math.random()*msgs.length)];
+  }
+  function getErrorMsg3(){
+    const msgs = [
+      "Try again!",
+      "Oops, not correct.",
+      "Wrong answer, keep trying!",
+      "Almost! Try another card.",
+      "Not quite, give it another go."
+    ];
+    return msgs[Math.floor(Math.random()*msgs.length)];
+  }
+  function playFeedbackSound3(correct){
+    let soundUrl = correct ?
+      "https://cdn.pixabay.com/audio/2022/10/16/audio_12ba6d6b17.mp3" :
+      "https://cdn.pixabay.com/audio/2022/10/16/audio_1267c7d4df.mp3";
+    let audio = new Audio(soundUrl);
+    audio.play();
+  }
+</script>
+</body>
+</html>
